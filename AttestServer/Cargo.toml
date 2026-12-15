@@ -1,0 +1,16 @@
+[package]
+name = "AttestServer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+appattest = { version = "0.1.1", features = ["testing"] }
+base64 = "0.23.1"
+prost = "0.14.3"
+sha2 = "0.11.3"
+tokio = {version = "1.53.3", features = ["rt-multi-thread"]}
+tonic = "0.14.5"
+tonic-prost = "0.14.5"
+
+[build-dependencies]
+tonic-prost-build = "0.14.5"
