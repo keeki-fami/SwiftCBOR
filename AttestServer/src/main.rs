@@ -8,18 +8,25 @@ use proto_module::{
     AdderRequest, AdderResponse, ChallengeResponse, VerifyAttestationObjectRequest, VerifyAttestationObjectResponse
 };
 
-use tonic::{transport::Server, Request, Response, Status};
+use tonic::{transport::Server, Request, Response, Status, service::Interceptor, codegen::InterceptedService};
 // use AttestServer::app_attest_api::*;
 use AttestServer::app_attest_api::*;
 use std::{fs, path::Path};
 use base64::prelude::*;
 use sha2::{Sha256, Digest};
+// use tonic_middleware::RequestInterceptor;
 
 pub struct MyAdder {}
 
 static bundleID: &str = "com.towasakurada.appattestpractice";
 static AppID: &str = "LMUVG7YFCW.com.towasakurada.appattestpractice";
 
+
+fn intercept(mut req: Request<()>) -> Result<Request<()>, Status> {
+    println!("intercepting request: {req:?}");
+
+    Ok(req)
+}
 
 #[tonic::async_trait]
 impl AppAttest for MyAdder {
@@ -115,12 +122,13 @@ impl AppAttest for MyAdder {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let origin = "0.0.0.0:50051".parse()?;
-    let service = MyAdder {};
+    let myAdder = MyAdder {};
+    let service = AppAttestServer::with_interceptor(myAdder, intercept);
 
     println!("server is listening on {}", origin);
 
     Server::builder()
-        .add_service(AppAttestServer::new(service))
+        .add_service(service)
         .serve(origin)
         .await?;
 
