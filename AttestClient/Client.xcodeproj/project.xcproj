@@ -29,6 +29,9 @@
       "version": {
         "up-to-next-major-version": "2.13.3",
       },
+    }, {
+      "kind": "local",
+      "path": "SwiftCBOR",
     },
   ],
   "files": [
@@ -57,6 +60,9 @@
       ],
       "package-product-members": [
         {
+          "product-name": "SwiftCBOR",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "grpc-swift-2",
           "product-name": "GRPCCodeGen",
           "build-phase": { "build-phase": "frameworks" },

@@ -8,6 +8,7 @@ service AppAttest {
     rpc Adder (AdderRequest) returns (AdderResponse);
     rpc Challenge (google.protobuf.Empty) returns (ChallengeResponse);
     rpc VerifyAttestationObject (VerifyAttestationObjectRequest) returns (VerifyAttestationObjectResponse);
+    rpc VerifyAssertion (VerifyAssertionRequest) returns (VerifyAssertionResponse);
 }
 
 message AdderRequest {
@@ -29,5 +30,16 @@ message VerifyAttestationObjectRequest {
 }
 
 message VerifyAttestationObjectResponse {
+    bool result = 1;
+}
+
+message VerifyAssertionRequest {
+    bytes userData = 1;
+    string attestationObject = 2;
+    string keyid = 3;
+    string challenge = 4;
+}
+
+message VerifyAssertionResponse {
     bool result = 1;
 }
