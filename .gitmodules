@@ -1,0 +1,3 @@
+[submodule "AttestClient/SwiftCBOR"]
+	path = AttestClient/SwiftCBOR
+	url = git@github.com:keeki-fami/SwiftCBOR.git
